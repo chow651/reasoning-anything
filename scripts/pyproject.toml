@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ra-engine"
+version = "0.1.0"
+description = "Core executable engine for reasoning-anything: multi-engine solver certificates"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "z3-solver",
+    "ortools",
+    "clingo",
+    "scipy",
+    "sympy",
+    "networkx",
+    "numpy",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[project.scripts]
+ra = "ra_lib.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ra_lib"]
+
+[tool.pytest.ini_options]
+testpaths = ["../tests"]
