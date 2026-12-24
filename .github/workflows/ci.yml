@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --project scripts --frozen
+      - name: Run unit tests
+        run: uv run --project scripts pytest -q
+      - name: Run 12-benchmark suite
+        run: uv run --project scripts ra bench --json

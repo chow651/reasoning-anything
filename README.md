@@ -1,5 +1,7 @@
 # reasoning-anything
 
+> Multi-engine formal reasoning workbench & Agent Skill — compiles natural-language rules, constraints, protocols, and uncertainty into machine-checked models backed by Z3, OR-Tools CP-SAT, Clingo ASP, SymPy, SciPy HiGHS, BFS model checking, exact Bayes/EVPI, Nash support enumeration, and causal backdoor identification, with independently verified `AuditCertificate` outputs.
+
 把自然语言中的规则、限制、动作、目标和不确定性编译成可检查的模型，
 用求解器产出带审计证书（`AuditCertificate`）的结论：每条结论都带
 verdict（判定）、claim_type（主张强度）、witness（见证）、独立的
@@ -24,9 +26,9 @@ reasoning-anything/
       enrich.py              唯一性探针、多样见证、C_imp 翻转矩阵、参数敏感度、Pareto 前沿
       runner.py              加载模型文件、独立复核 witness、非空虚性检查、组装证书
       cli.py                 `ra` 命令行入口
-      explorer.py / game.py / prob.py / causal.py   （同伴任务实现，懒加载）
-  tests/                     （同伴任务）
-  benchmarks/                （同伴任务，`ra bench` 懒加载）
+      explorer.py / game.py / prob.py / causal.py   状态探索 / 博弈均衡 / 贝叶斯决策 / 因果识别（懒加载）
+  tests/                     30 项核心与安全门禁测试
+  benchmarks/                12 项跨引擎基准套件（`ra bench` 懒加载）
 ```
 
 ## 环境
@@ -36,9 +38,11 @@ Python 3.13 有预编译 wheel；若某个版本缺 wheel，把
 `scripts/pyproject.toml` 的 `requires-python` 收紧为 `>=3.11,<3.13`，
 并在 `scripts/.python-version` 写入 `3.12`，`uv` 会改用 3.12。
 
-```powershell
-uv sync --project G:\onerepo\reasoning-anything\scripts
-uv run --project G:\onerepo\reasoning-anything\scripts ra probe --json
+```bash
+uv sync --project ./scripts
+uv run --project ./scripts ra probe --json
+uv run --project ./scripts pytest -q
+uv run --project ./scripts ra bench --json
 ```
 
 依赖：`z3-solver`、`ortools`（CP-SAT）、`clingo`、`scipy`（含 HiGHS）、
